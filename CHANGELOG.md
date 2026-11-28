@@ -8,6 +8,8 @@ Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les
 
 - Suivi en direct de la filtration : en filtration manuelle (`pl_modes_auto` à « off »), la plage calculée n'est plus affichée et la carte utilise le chronomètre ; en automatique, elle affiche la barre de progression. Un changement de mode pendant la marche met la carte à jour.
 - Carte en direct : le récapitulatif est compacté (une ligne par catégorie : pH et ORP, eau et air, pression, cuves) pour ne plus être coupé avant la cuve de désinfectant.
+- Carte Piscine : le clic sur le libellé d'un mode ouvre les détails de l'entité dans Home Assistant.
+- Modes : ajout d'un léger effet coloré au survol, cohérent avec les équipements.
 
 ## 0.5.3 — 22/11/2026
 
