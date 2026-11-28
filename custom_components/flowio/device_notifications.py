@@ -305,8 +305,20 @@ def async_setup_device_notifications(rt):
             return
         hass.async_create_task(_notify(old, new, running, _find(new.entity_id)))
 
+    @callback
+    def _mode_changed(event) -> None:
+        """Passage auto <-> manuel pendant la marche : la carte en direct change de type (barre ou chronomètre)."""
+        old, new = event.data.get("old_state"), event.data.get("new_state")
+        if old is None or new is None or old.state == new.state or new.state not in ("on", "off"):
+            return
+        current = hass.states.get(filtration)
+        if live_on and current is not None and current.state == "on":
+            _cancel(filtration)
+            _resume(current)
+
     unsubs = [
         async_track_state_change_event(hass, entities, _changed),
+        async_track_state_change_event(hass, [rt.resolve("switch.{p}_pl_modes_auto")], _mode_changed),
         hass.bus.async_listen(EVENT_CALL_SERVICE, _on_call),
     ]
 

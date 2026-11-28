@@ -4,6 +4,11 @@ Les versions antérieures sont dans l'historique Git. Dates au format JJ/MM/AAAA
 
 Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les tags `v0.3.7` et `v0.3.8` ont eux aussi produit un `flowio.zip` depuis le workflow de release intégré.
 
+## 0.5.4 — 28/11/2026
+
+- Suivi en direct de la filtration : en filtration manuelle (`pl_modes_auto` à « off »), la plage calculée n'est plus affichée et la carte utilise le chronomètre ; en automatique, elle affiche la barre de progression. Un changement de mode pendant la marche met la carte à jour.
+- Carte en direct : le récapitulatif est compacté (une ligne par catégorie : pH et ORP, eau et air, pression, cuves) pour ne plus être coupé avant la cuve de désinfectant.
+
 ## 0.5.3 — 22/11/2026
 
 - Alerte « Filtration non démarrée » : la réévaluation de chaque minute s'exécutait hors de la boucle d'événements de Home Assistant, ce qui levait l'erreur « async_write_ha_state from a thread other than the event loop » dans le journal ; elle s'exécute maintenant dans la boucle.

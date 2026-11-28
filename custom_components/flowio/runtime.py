@@ -221,7 +221,7 @@ class FlowioRuntime:
         value = " ".join(parts)
         return f"<b>{label}</b> {escape(value)}{dot}" if html else f"{label} {value}{dot}"
 
-    def context_line(self, html: bool = False) -> str:
+    def context_line(self, html: bool = False, compact: bool = False) -> str:
         """Récapitulatif aéré : une ligne par valeur, chacune avec son emoji.
 
         🧪 pH et ORP (pastille de qualité), 🌡️ eau et air, 📊 pression, 🧴 cuves (litres et pourcentage).
@@ -255,7 +255,10 @@ class FlowioRuntime:
         lines = []
         for icon, items in groups:
             parts = [item for item in items if item]
-            lines.extend(f"{icon} {item}" for item in parts)
+            if compact and parts:
+                lines.append(f"{icon} " + " · ".join(parts))
+            else:
+                lines.extend(f"{icon} {item}" for item in parts)
         flt = self.hass.states.get(self.resolve("switch.{p}_io_flt_pmp"))
         if flt is not None and flt.state == "off":
             note = "⚠️ " + localize(self.hass, "notifications.summary.filtration_warning")
@@ -265,7 +268,13 @@ class FlowioRuntime:
         return ("<br>" if html else "\n").join(lines)
 
     def filtration_window(self) -> tuple[float, float, datetime, datetime] | None:
-        """Plage de filtration publiée par le firmware : (début h, fin h, début, fin) ou None si continue/inconnue."""
+        """Plage de filtration publiée par le firmware : (début h, fin h, début, fin) ou None si continue/inconnue.
+
+        Aucune plage en filtration manuelle (régulation automatique désactivée) : la plage calculée ne s'applique pas.
+        """
+        auto = self.hass.states.get(self.resolve("switch.{p}_pl_modes_auto"))
+        if auto is not None and auto.state == "off":
+            return None
         start_state = self.hass.states.get(self.resolve("sensor.{p}_pl_flt_start"))
         start = as_float(start_state)
         stop = as_float(self.hass.states.get(self.resolve("sensor.{p}_pl_flt_stop")))
@@ -418,7 +427,7 @@ class FlowioRuntime:
         targets, _missing = self.resolve_targets()
         if not targets:
             return
-        recap = self.context_line(html=False) if self.conf.get(CONF_NOTIFY_RECAP, True) else ""
+        recap = self.context_line(html=False, compact=True) if self.conf.get(CONF_NOTIFY_RECAP, True) else ""
         data: dict = {"tag": self._live_tag(tag), "live_update": True}
         if progress is not None:
             percent, text = progress
