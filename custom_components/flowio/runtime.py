@@ -253,12 +253,20 @@ class FlowioRuntime:
             ),
         ]
         lines = []
-        for icon, items in groups:
-            parts = [item for item in items if item]
-            if compact and parts:
-                lines.append(f"{icon} " + " · ".join(parts))
-            else:
-                lines.extend(f"{icon} {item}" for item in parts)
+        if compact:
+            # pH, ORP et eau gardent leur ligne (les plus consultés) ; air + pression et les cuves sont regroupés.
+            entries = [(icon, item) for icon, items in groups for item in items if item]
+            lines.extend(f"{icon} {item}" for icon, item in entries[:3])
+            rest = entries[3:]
+            air_pressure = [f"{icon} {item}" for icon, item in rest if icon != "🧴"]
+            tanks = [item for icon, item in rest if icon == "🧴"]
+            if air_pressure:
+                lines.append(" · ".join(air_pressure))
+            if tanks:
+                lines.append("🧴 " + " · ".join(tanks))
+        else:
+            for icon, items in groups:
+                lines.extend(f"{icon} {item}" for item in items if item)
         flt = self.hass.states.get(self.resolve("switch.{p}_io_flt_pmp"))
         if flt is not None and flt.state == "off":
             note = "⚠️ " + localize(self.hass, "notifications.summary.filtration_warning")
