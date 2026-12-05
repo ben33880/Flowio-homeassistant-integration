@@ -74,7 +74,7 @@ export const poolStyles=css`
 .fio-card .measures-temps-tiles .measure:hover{transform:none;box-shadow:none}
 .measures-primary .measure{min-height:92px;padding:8px 10px;gap:4px}.measures-primary .measure .metric-head{min-height:18px}.measures-primary .measure .icon-plate{width:18px;height:18px;border-radius:6px}.measures-primary .measure .metric-head ha-icon{--mdc-icon-size:15px}.measures-primary .measure>strong{font-size:calc(1.35rem * var(--fio-font-scale, 1.32))}
 @container(min-width:1200px){
-.fio-card .dashboard-top{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr) minmax(0,1fr);grid-template-rows:max-content minmax(0,1fr) auto;grid-template-areas:"quality tanks equipment modes" "quality measures equipment modes" "firmware firmware firmware firmware";gap:18px}
+.fio-card .dashboard-top{grid-template-columns:max-content max-content minmax(0,1fr) minmax(0,1fr);grid-template-rows:max-content minmax(0,1fr) auto;grid-template-areas:"quality tanks equipment modes" "quality measures equipment modes" "firmware firmware firmware firmware";gap:18px}
 .fio-card{--fio-tile-size:min(160px,calc((100cqi - 182px)/8))}
 .fio-card .measurements-pane,.fio-card .measurement-groups,.fio-card .dashboard-side,.fio-card .operations-pane,.fio-card .operations-content{display:contents}
 .fio-card .measurement-section[data-section=quality]{grid-area:quality}

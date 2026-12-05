@@ -64,7 +64,7 @@ Toutes les options disponibles sont cochées par défaut dans les paramètres de
 
 Dans une vue Sections, `grid_options: { columns: full }` fait occuper à la carte toute la largeur de sa section par défaut lors de son ajout.
 
-Sur grand écran, la carte répartit la qualité de l'eau, les cuves, les équipements et les modes sur quatre colonnes. La pression et les températures apparaissent sous les cuves, avec les deux températures regroupées dans un encart. La disposition s'adapte aux écrans plus étroits ; les titres des encarts et d'« Horaires & durées » sont intégrés à leur cadre.
+Sur grand écran, la carte répartit la qualité de l'eau, les cuves, les équipements et les modes sur quatre colonnes régulièrement espacées. La pression et les températures apparaissent sous les cuves, avec les deux températures regroupées dans un encart. La disposition s'adapte aux écrans plus étroits ; les titres des encarts et d'« Horaires & durées » sont intégrés à leur cadre.
 
 Le préfixe, la racine MQTT et les slots proviennent de la configuration de l’intégration Flow.io via `flowio/config`. Les noms métier du firmware sont conservés ; aucun choix automatique d'une entité suffixée `_2`.
 
