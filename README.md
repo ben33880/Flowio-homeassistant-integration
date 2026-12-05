@@ -6,7 +6,7 @@ Elle ne pilote jamais le dosage. Les services ne font que déclencher des comman
 
 ## Ce que l'intégration ajoute
 
-- Une vingtaine de cartes Lovelace `custom:flowio-*` (piscine, tableau de bord, sondes, filtration, traitement, équipements, alarmes, historique…), embarquées dans la release et servies automatiquement. Catalogue et exemples YAML : [cards/README.md](cards/README.md) ; index de la documentation : [docs/CARTES.md](docs/CARTES.md).
+- Des cartes Lovelace `custom:flowio-*` (piscine, sondes, filtration, traitement, équipements, alarmes, historique…), embarquées dans la release et servies automatiquement. Catalogue et exemples YAML : [cards/README.md](cards/README.md) ; index de la documentation : [docs/CARTES.md](docs/CARTES.md).
 - Des capteurs : qualité du pH, de l'ORP et de l'eau, volumes injectés du jour, autonomie des cuves, redémarrages du contrôleur.
 - Des alertes (`binary_sensor`) avec notifications, boutons d'action et seuils réglables (`number`).
 - Des notifications de marche et d'arrêt des équipements que tu choisis, adaptées à Android et à iPhone, avec un suivi en direct facultatif de la filtration.
@@ -26,6 +26,8 @@ Mise à jour : HACS propose chaque version publiée (voir le [CHANGELOG](CHANGEL
 Les cartes sont incluses dans l'intégration : il ne faut pas les ajouter en plus comme dépôt HACS ou comme ressource Dashboard, sinon elles seraient chargées deux fois.
 
 L'icône et le logo Flow.io viennent du dossier `custom_components/flowio/brand/`, pris en compte par Home Assistant 2026.3 ou plus récent.
+
+Sur la fiche de l'appareil Flow.io, le lien de configuration ouvre la fiche de l'appareil MQTT du contrôleur et ses entités, sans les dupliquer. Le lien apparaît lorsqu'au moins une entité MQTT de référence est enregistrée et que les entités trouvées désignent un seul appareil ; il est retiré si l'appareil disparaît ou si plusieurs appareils correspondent.
 
 ## Configuration
 
@@ -122,6 +124,7 @@ Chaque alerte est un `binary_sensor` de classe problème. Les seuils sont des en
 | Filtration non démarrée | filtration arrêtée pendant la plage prévue par le firmware (`pl_flt_start` / `pl_flt_stop`) | 15 min (réglable) | non |
 
 L'alerte « Filtration non démarrée » ne fonctionne que si le firmware publie une plage ; elle est inactive en filtration continue ou si la plage est inconnue. Elle se résout dès que la filtration démarre, ou à la fin de la plage.
+Elle peut aussi se déclencher si la filtration est volontairement arrêtée pendant la plage. Le facteur des alertes de dosage peut être ajusté pour limiter les faux positifs.
 
 Les alertes « à surveiller » ne notifient que si l'option correspondante est activée. Quand la filtration est arrêtée, les alertes pH et ORP sont mises en pause (attribut `paused`) : leur état est conservé, rien n'est notifié et le compte à rebours est annulé.
 

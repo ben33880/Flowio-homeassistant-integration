@@ -17,7 +17,7 @@ Au tag `vX.Y.Z`, le workflow `.github/workflows/release.yml` :
 
 L'intégration enregistre ce fichier JavaScript automatiquement. Il ne faut donc pas ajouter en plus les cartes comme ressource Dashboard ou comme dépôt HACS séparé. Le bundle n'est pas dans le dépôt : `cards/dist/` est généré à la release.
 
-Les tests des cartes (`npm run check`, `npm test`, 139 tests Playwright), ainsi que l'audit des dépendances de production, tournent sur chaque push vers `main`/`config-unifiee`, sur les pull requests et manuellement via `.github/workflows/cards-tests.yml`. Le workflow de release relance ces validations avant le build.
+Les tests des cartes (`npm run check`, `npm test` et tests Playwright), ainsi que l'audit des dépendances de production, tournent sur chaque push vers `main`/`config-unifiee`, sur les pull requests et manuellement via `.github/workflows/cards-tests.yml`. Le workflow de release relance ces validations avant le build.
 
 ## Documents des cartes
 

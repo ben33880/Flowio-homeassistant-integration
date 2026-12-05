@@ -24,7 +24,6 @@ Cartes de supervision et de pilotage pour les entités MQTT du firmware Flow.io-
 - `custom:flowio-override-card` : forçage d’un équipement en marche/arrêt pendant une durée choisie.
 - `custom:flowio-graph-card` : un seul graphique ApexCharts (courbe ou barres) pour les entités choisies, avec couleur par entité.
 - `custom:flowio-pool-card` : jauges pH/ORP/pression, températures, équipements, modes, alarmes, cuves et frise de filtration.
-- `custom:flowio-pool-dashboard-card` : les mêmes fonctions que la carte Piscine dans une présentation moderne et compacte (qualité, équipements, traitement), avec modes et horaires repliables. La configuration `display` est identique à `flowio-pool-card`.
 - `custom:flowio-history-card` : courbes ApexCharts alimentées par l'historique Home Assistant/Recorder.
 - `custom:flowio-state-history-card` : frise des états booléens (interrupteurs et capteurs binaires) sur les 24 h du jour, avec position de l'heure courante.
 - `custom:flowio-actuator-card` : tableau des actionneurs (nom, durées jour/semaine/mois/total) avec remise à zéro par ligne et globale.
@@ -37,6 +36,8 @@ Les cartes reprennent le thème Home Assistant et les motifs visuels Flow.io dé
 Les cartes sont embarquées dans l'intégration Flow.io (HACS, catégorie Intégration) et chargées automatiquement : il n'y a rien d'autre à installer, ni dépôt HACS séparé, ni ressource Dashboard. Ne pas charger en plus une ancienne copie manuelle, sinon les cartes seraient chargées deux fois.
 
 ## Synthèse
+
+La carte `custom:flowio-pool-dashboard-card` a été retirée. Dans les configurations existantes, remplacer son type par `custom:flowio-pool-card` ; la présentation sera différente.
 
 ```yaml
 type: custom:flowio-pool-card
@@ -57,15 +58,7 @@ display:
   information: [treatment_type, alarm_active, alarm_count, diagnostics, network, system]
 ```
 
-Toutes les options disponibles sont cochées par défaut dans les paramètres de la carte Piscine ; retirer celles qui ne sont pas utiles. La carte Tableau de bord masque seulement « Valeurs et télémétrie » par défaut pour rester courte, sans supprimer l’option de l’éditeur. La mesure dans « Qualité de l’eau » conserve le libellé ORP. Le traitement actif est déduit de l’entité firmware « Type de désinfection » ; le choix « Commande · type de désinfection » permet de le modifier. Le switch « Pompe désinfectant » pilote l’électrolyseur en mode électrolyse, ou la pompe désinfectant pour le chlore/brome et l’oxygène actif. En mode inconnu ou désactivé, les commandes dépendantes du traitement sont indisponibles. Le switch autonome de l’électrolyseur n’est plus affiché. Une liste vide masque le groupe. Les modes sont filtrés selon les équipements cochés et le mode firmware actif, sans effacer la sélection `display.modes`. Dans la carte Tableau de bord, modes et « Horaires & durées » sont repliés au départ ; « Valeurs et télémétrie » reste contrôlable avec `display.values_telemetry`.
-
-Pour la présentation en trois colonnes, remplacer uniquement le type :
-
-```yaml
-type: custom:flowio-pool-dashboard-card
-```
-
-Les mêmes options `display`, `visuals` et `device_slot` sont utilisées. Les actions, fenêtres de confirmation, raccourcis de remplissage et règles firmware restent identiques à `flowio-pool-card`.
+Toutes les options disponibles sont cochées par défaut dans les paramètres de la carte Piscine ; retirer celles qui ne sont pas utiles. La mesure dans « Qualité de l’eau » conserve le libellé ORP. Le traitement actif est déduit de l’entité firmware « Type de désinfection » ; le choix « Commande · type de désinfection » permet de le modifier. Le switch « Pompe désinfectant » pilote l’électrolyseur en mode électrolyse, ou la pompe désinfectant pour le chlore/brome et l’oxygène actif. En mode inconnu ou désactivé, les commandes dépendantes du traitement sont indisponibles. Le switch autonome de l’électrolyseur n’est plus affiché. Une liste vide masque le groupe. Les modes sont filtrés selon les équipements cochés et le mode firmware actif, sans effacer la sélection `display.modes`.
 
 Dans une vue Sections, `grid_options: { columns: full }` fait occuper à la carte toute la largeur de sa section par défaut lors de son ajout.
 

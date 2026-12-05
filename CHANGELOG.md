@@ -4,6 +4,11 @@ Les versions antérieures sont dans l'historique Git. Dates au format JJ/MM/AAAA
 
 Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les tags `v0.3.7` et `v0.3.8` ont eux aussi produit un `flowio.zip` depuis le workflow de release intégré.
 
+## Non publié
+
+- Suppression de la carte inachevée `custom:flowio-pool-dashboard-card`. Remplacer son type par `custom:flowio-pool-card` dans les tableaux de bord concernés.
+- Fiche appareil Flow.io : lien vers l'appareil MQTT du contrôleur et ses entités, sans duplication.
+
 ## 0.5.5 — 05/12/2026
 
 - Carte Piscine : le volume de désinfectant injecté reste affiché quand le type de désinfection est « Désactivé ». Le firmware passe à ce type dès que la pompe de désinfectant est forcée en manuel, ce qui masquait le volume.
@@ -30,11 +35,13 @@ Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les
 - Notifications persistantes : la notification de démarrage de la filtration est envoyée tout de suite, puis remplacée par la carte en direct après 1 minute de marche (auparavant, rien pendant cette minute, et aucune notification de démarrage si la filtration s'arrêtait avant).
 - Titre de la carte en direct : « Filtration : en marche depuis HH:MM » au lieu de « démarrage à HH:MM par … » figé.
 - L'heure et l'auteur du vrai démarrage sont conservés sur disque : après un redémarrage de Home Assistant, la carte, le chronomètre et la durée à l'arrêt ne repartent plus de l'heure du redémarrage.
+- À la mise à jour, une filtration déjà en marche n'a pas d'heure enregistrée ; le suivi utilise l'ancien comportement jusqu'au prochain démarrage.
 
 ## 0.5.0 — 21/11/2026
 
 - Nouvelle alerte « Filtration non démarrée » : prévient quand la filtration reste arrêtée alors que la plage prévue par le firmware est en cours. Délai réglable (15 min par défaut) par une nouvelle entité `number`.
 - Nouvelles alertes « Dosage pH anormal » et « Dosage désinfectant anormal » : le volume injecté du jour dépasse un facteur (2 par défaut, réglable) de la moyenne des jours précédents, après 3 jours observés. Détecte une fuite, un siphonnage ou une sonde défaillante sans limite côté firmware.
+- L'alerte de filtration peut aussi se déclencher en cas d'arrêt volontaire pendant la plage ; le facteur de dosage peut nécessiter un ajustement pour limiter les faux positifs.
 - Nouvelle option « Intervalle de rafraîchissement du suivi en direct » (Configurer → notifications) : minutes entre deux envois de la barre de progression, de 1 à 60, 15 par défaut. Prise en compte à l'enregistrement des options.
 - Suivi en direct de la filtration : sur Android, la carte reste affichée quand on la touche (`sticky`) ; auparavant ce geste pouvait la fermer alors que la filtration tournait toujours.
 - Nouveaux capteurs « Tendance pH (24 h) » et « Tendance ORP (24 h) » : dérive sur 24 h, dérive sur 7 jours et stabilité en attributs, calculées sur les mesures filtration en marche.

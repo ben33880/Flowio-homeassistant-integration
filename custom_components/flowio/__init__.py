@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 
 from .const import CONF_MQTT_ROOT, DOMAIN, JS_FILE, PLATFORMS, THRESHOLDS, URL_BASE
+from .device_link import DeviceLink
 from .device_notifications import async_setup_device_notifications
 from .notification_actions import async_setup_actions
 from .runtime import FlowioRuntime
@@ -84,6 +85,7 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
     rt = FlowioRuntime(hass, entry)
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = rt
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(DeviceLink(rt).start())
     rt.health.start()
     entry.async_on_unload(rt.health.stop)
     entry.async_on_unload(async_setup_actions(rt))

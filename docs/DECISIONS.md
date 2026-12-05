@@ -32,9 +32,9 @@ Choix validés ou refusés par le propriétaire. À respecter.
 - **Version, changelog ou notes de release propres aux cartes** (14/11/2026) : refusés par le propriétaire. Ne pas les réintroduire.
 - **Chiffres inventés** : pas de pourcentage de progression sans durée prévue connue ; la barre de la filtration vient de la plage publiée par le firmware.
 
-## À faire (retenu le 21/11/2026)
+## Fonctionnalités ajoutées (retenues le 21/11/2026)
 
-Les trois fonctionnalités choisies par le propriétaire sont codées (21/11/2026, version 0.5.0 préparée). Testées par le propriétaire sur ses appareils le 22/11/2026 (tout fonctionne). Elles réutilisent des données déjà lues. Respecter les décisions ci-dessus (pas de boutons d'action, pas de chiffres inventés).
+Les trois fonctionnalités choisies par le propriétaire sont codées depuis la 0.5.0 et testées sur ses appareils le 22/11/2026. Le 05/12/2026, le propriétaire a aussi confirmé que la 0.5.5 a été testée et fonctionne. Elles réutilisent des données déjà lues. Respecter les décisions ci-dessus (pas de boutons d'action, pas de chiffres inventés).
 
 1. **Tendance et stabilité du pH/ORP** : capteur de dérive sur 24 h et 7 jours, pour prévenir avant le passage en « mauvais » et repérer une sonde qui vieillit.
 2. **Dosage anormal** : alerte si le volume injecté du jour dépasse nettement la moyenne des 7 derniers jours (fuite, siphonnage, sonde défaillante). Ne demande pas de limite du firmware.
