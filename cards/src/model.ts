@@ -226,7 +226,7 @@ export function expectedBindings(c: PoolConfig, hass: Hass | undefined, prefix: 
     ...expectedRoles(c, prefix, treatment).map(role => ({ id: idFor(c, role, prefix), label: roleLabel(role) })),
     ...c.display.injections
       .filter(item => item !== 'disinfection_injected' ||
-        treatment === 'chlorine_bromine' || treatment === 'oxygen')
+        treatment === 'chlorine_bromine' || treatment === 'oxygen' || treatment === 'disabled')
       .flatMap(item => injectionBindings(prefix, c.runtime_slots, item)),
     ...visibleModes(c.display.modes, c.display.equipment, treatment).map(mode => ({ id: modeId(prefix, mode), label: MODES[mode].label })),
     ...c.display.timing.flatMap(item => timingBindings(prefix, c.runtime_slots, item)),

@@ -4,6 +4,11 @@ Les versions antérieures sont dans l'historique Git. Dates au format JJ/MM/AAAA
 
 Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les tags `v0.3.7` et `v0.3.8` ont eux aussi produit un `flowio.zip` depuis le workflow de release intégré.
 
+## 0.5.5 — 05/12/2026
+
+- Carte Piscine : le volume de désinfectant injecté reste affiché quand le type de désinfection est « Désactivé ». Le firmware passe à ce type dès que la pompe de désinfectant est forcée en manuel, ce qui masquait le volume.
+- Traduction anglaise : l'entité `io_psi` s'appelle « Water Pressure » au lieu de « PSI ».
+
 ## 0.5.4 — 28/11/2026
 
 - Suivi en direct de la filtration : en filtration manuelle (`pl_modes_auto` à « off »), la plage calculée n'est plus affichée et la carte utilise le chronomètre ; en automatique, elle affiche la barre de progression. Un changement de mode pendant la marche met la carte à jour.
