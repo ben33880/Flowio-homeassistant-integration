@@ -106,7 +106,7 @@
       "io_wat_htr": "Water Heater",
       "io_wat_tmp": "Water Temperature",
       "io_air_tmp": "Air Temperature",
-      "io_psi": "PSI",
+      "io_psi": "Water Pressure",
       "pl_modes_auto": "Pool Auto-regulation",
       "pl_modes_winter": "Winter Mode",
       "pl_ph_auto_mode": "pH Auto-regulation",
