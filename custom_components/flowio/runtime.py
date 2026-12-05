@@ -254,16 +254,12 @@ class FlowioRuntime:
         ]
         lines = []
         if compact:
-            # pH, ORP et eau gardent leur ligne (les plus consultés) ; air + pression et les cuves sont regroupés.
-            entries = [(icon, item) for icon, items in groups for item in items if item]
-            lines.extend(f"{icon} {item}" for icon, item in entries[:3])
-            rest = entries[3:]
-            air_pressure = [f"{icon} {item}" for icon, item in rest if icon != "🧴"]
-            tanks = [item for icon, item in rest if icon == "🧴"]
-            if air_pressure:
-                lines.append(" · ".join(air_pressure))
-            if tanks:
-                lines.append("🧴 " + " · ".join(tanks))
+            for icon, items in groups:
+                available = [item for item in items if item]
+                if icon == "🧴":
+                    lines.extend(f"{icon} {item}" for item in available)
+                elif available:
+                    lines.append(f"{icon} {' · '.join(available)}")
         else:
             for icon, items in groups:
                 lines.extend(f"{icon} {item}" for item in items if item)

@@ -6,6 +6,7 @@ Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les
 
 ## 0.6.0
 
+- Suivi en direct : récapitulatif organisé par catégorie, avec une ligne distincte pour chaque cuve.
 - Suppression de la carte inachevée `custom:flowio-pool-dashboard-card`. Remplacer son type par `custom:flowio-pool-card` dans les tableaux de bord concernés.
 - Fiche appareil Flow.io : lien vers l'appareil MQTT du contrôleur et ses entités, sans duplication.
 - Carte Piscine : disposition adaptée à la largeur, avec quatre colonnes sur grand écran pour la qualité de l'eau, les cuves, les équipements et les modes. Les cuves restent côte à côte ; la pression et les températures sont placées dessous, les deux températures dans un même encart.
