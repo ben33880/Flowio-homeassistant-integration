@@ -146,10 +146,13 @@ def async_setup_device_notifications(rt):
     def _schedule_live(new, start) -> None:
         """Crée la carte en direct de la filtration si elle tourne toujours après LIVE_START_DELAY.
 
-        Plage horaire connue : barre de progression rafraîchie à l'intervalle choisi. Sinon : chronomètre
-        depuis le démarrage. `start` est l'heure du vrai démarrage, qui peut précéder new.last_changed.
+        Plage horaire connue : barre de progression. Sinon : chronomètre depuis le démarrage. Dans les deux
+        cas la carte est renvoyée à l'intervalle choisi pour actualiser le récapitulatif. `start` est l'heure
+        du vrai démarrage, qui peut précéder new.last_changed.
         """
         entity_id = new.entity_id
+        # Évite un second minuteur (reprise + changement d'état) dont l'annulation serait perdue.
+        _cancel(entity_id)
         tag, icon = _tag(entity_id), _icon(hass, new)
         url = f"/?more-info-entity-id={entity_id}"
         name = firmware_name(hass, entity_id, new.attributes.get("friendly_name") or entity_id)
@@ -180,9 +183,7 @@ def async_setup_device_notifications(rt):
             if not _still_running():
                 _cancel(entity_id)
                 return
-            progress = rt.filtration_progress()
-            if progress is not None:
-                await _send(progress, True)
+            await _send(rt.filtration_progress(), True)
 
         async def _fire(_now) -> None:
             pending.pop(entity_id, None)
@@ -193,8 +194,8 @@ def async_setup_device_notifications(rt):
             # La carte en direct remplace la notification de démarrage envoyée immédiatement.
             if rt.conf.get(CONF_NOTIFY_ON_START, True):
                 await rt.async_clear(tag)
-            if progress is not None:
-                refreshing[entity_id] = async_track_time_interval(hass, _tick, refresh)
+            # Le récapitulatif (pH, ORP, températures) est rafraîchi aussi en mode chronomètre.
+            refreshing[entity_id] = async_track_time_interval(hass, _tick, refresh)
 
         _LOGGER.debug(
             "Suivi en direct programmé pour %s dans %s secondes", entity_id, LIVE_START_DELAY

@@ -427,9 +427,10 @@ class FlowioRuntime:
     ) -> None:
         """Suivi en direct : Live Activity (iPhone) / Live Update (Android).
 
-        Sans progression : chronomètre depuis le démarrage, qui tourne sur le téléphone sans autre envoi.
-        Avec progression (pourcentage, texte) : barre figée à la position envoyée, à rafraîchir ; le
-        chronomètre est alors abandonné, car ils ne se combinent pas. Le titre est figé à la création.
+        Sans progression : chronomètre depuis le démarrage, qui tourne sur le téléphone entre deux envois.
+        Avec progression (pourcentage, texte) : barre figée à la position envoyée ; le chronomètre est
+        alors abandonné, car ils ne se combinent pas. Dans les deux cas, renvoyer la carte (update=True)
+        actualise le récapitulatif. Le titre est figé à la création.
         Un téléphone qui ne gère pas la fonction affiche une notification normale.
         """
         targets, _missing = self.resolve_targets()
@@ -440,8 +441,6 @@ class FlowioRuntime:
         if progress is not None:
             percent, text = progress
             data.update({"progress": percent, "progress_max": 100, "critical_text": f"{percent} %"})
-            if update:
-                data["alert_once"] = True
             message = "\n\n".join(part for part in (text, recap) if part)
         else:
             data.update(
@@ -453,6 +452,8 @@ class FlowioRuntime:
                 }
             )
             message = recap or localize(self.hass, "notifications.live.running")
+        if update:
+            data["alert_once"] = True
         if color:
             data["color"] = color
             data["notification_icon_color"] = color

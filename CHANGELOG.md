@@ -10,6 +10,7 @@ Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les
 - Carte en direct : le récapitulatif est compacté (une ligne par catégorie : pH et ORP, eau et air, pression, cuves) pour ne plus être coupé avant la cuve de désinfectant.
 - Carte Piscine : le clic sur le libellé d'un mode ouvre les détails de l'entité dans Home Assistant.
 - Modes : ajout d'un léger effet coloré au survol, cohérent avec les équipements.
+- Suivi en direct : le récapitulatif est désormais rafraîchi à l'intervalle choisi aussi en mode chronomètre (il restait figé, seule la barre de progression était renvoyée).
 
 ## 0.5.3 — 22/11/2026
 
