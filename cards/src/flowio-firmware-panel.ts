@@ -63,6 +63,9 @@ class FlowioFirmwarePanel extends LitElement {
     this.maintenanceBusy = false;
   }
   protected willUpdate(_changed: PropertyValues) {
+    if (this.classList.contains('pool-operations')) {
+      this.toggleAttribute('data-dialog-only', !!this.installation.value && !this.installation.error && !this.error && !this.operations.some(operation => this.isActionPanelOperation(operation)));
+    }
   }
   private isActionPanelOperation(operation: Operation) {
     return !operation.startsWith('reset_') && !['timed_override', 'refill_ph', 'refill_disinfection'].includes(operation) && !this.inlineOperations.includes(operation);
@@ -309,7 +312,7 @@ class FlowioFirmwarePanel extends LitElement {
     </div>`;
   }
   static styles = css`
-    :host{display:block;min-width:0}.firmware-panels{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-top:14px}
+    :host{display:block;min-width:0}.firmware-panels{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;margin-top:var(--flowio-firmware-panels-margin-top,14px)}
     .panel{min-width:0;padding:14px 16px;border:1px solid var(--divider-color);border-radius:18px;background:var(--fio-surface)}
     .operations-panel{display:grid;flex:0 1 auto;align-content:start;gap:8px;min-width:0;padding:0;border:0;background:transparent}
     .panel[data-panel=values]{flex:1 1 320px}

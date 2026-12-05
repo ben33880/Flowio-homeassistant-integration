@@ -9,7 +9,7 @@ test('valeurs et télémétrie regroupées, alignées et masquables', async ({ p
   const firmwarePanel = card.locator('flowio-firmware-panel.values-telemetry-panel');
   const valuesPanel = firmwarePanel.locator('[data-panel=values]');
   const dashboardLayout = card.locator('.dashboard-layout');
-  const quality = card.locator('.measurement-groups');
+  const quality = card.locator('.measurement-section[data-section=quality]');
   await expect(valuesPanel).toBeVisible();
   const panelBox = (await firmwarePanel.boundingBox())!;
   const layoutBox = (await dashboardLayout.boundingBox())!;

@@ -8,17 +8,32 @@ for(const width of [390,1100])test(`contrat des badges natifs et actions à ${wi
  expect(await page.locator('flowio-pool-card .hero').evaluate(el=>el.scrollWidth>el.clientWidth+1)).toBe(false);
 });
 
-for(const width of [390,1100])test(`bouton Système à gauche, badges alignés à droite à ${width}px`,async({page})=>{
+for(const width of [390,1100])test(`badge Système et dialogue à ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:1200});await page.goto('/demo/');await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information=['treatment_type','alarm_active','system'];d.apply();});
- const status=page.locator('flowio-header-status'),trigger=status.locator('.information-trigger:visible'),native=status.locator('hui-heading-card'),treatment=native.locator('ha-heading-badge[data-entity="select.fio_pl_modes_dis"]'),alarms=native.locator('ha-heading-badge[data-entity="sensor.fio_alm_active_count"]');
- await expect(trigger).toBeVisible();await expect(treatment).toBeVisible();await expect(alarms).toBeVisible();
- const statusBox=(await status.boundingBox())!,triggerBox=(await trigger.boundingBox())!,nativeBox=(await native.boundingBox())!,alarmBox=(await alarms.boundingBox())!;
- const titleBox=(await native.locator('h2').boundingBox())!;expect(triggerBox.x).toBeGreaterThanOrEqual(titleBox.x+titleBox.width);expect(triggerBox.x).toBeLessThanOrEqual(titleBox.x+titleBox.width+10);expect(Math.abs(alarmBox.x+alarmBox.width-(nativeBox.x+nativeBox.width))).toBeLessThanOrEqual(2);expect(statusBox.width).toBeGreaterThanOrEqual(triggerBox.width);
+ const status=page.locator('flowio-header-status'),native=status.locator('hui-heading-card'),treatment=native.locator('ha-heading-badge[data-entity="select.fio_pl_modes_dis"]'),alarms=native.locator('ha-heading-badge[data-entity="sensor.fio_alm_active_count"]'),system=native.locator('ha-heading-badge[data-action="system"]'),dialog=status.locator('ha-dialog.information-dialog');
+ await expect(status.locator('.information-trigger')).toHaveCount(0);await expect(treatment).toBeVisible();await expect(alarms).toBeVisible();await expect(system.locator('.state')).toHaveText(width>=700?'Système':'');await expect(system.locator('.icon')).toBeVisible();
+ expect((await native.evaluate(el=>(el as any)._config)).badges.at(-1)).toEqual({type:'button',icon:'mdi:information-outline',label:'Système',...(width>=700?{text:'Système'}:{}),tap_action:{action:'fire-dom-event',flowio_action:'system'}});
+ await expect(system).toHaveCSS('border-inline-start-width','1px');await expect(system).toHaveCSS('padding-inline-start','8px');await expect(system.locator('button')).toHaveAttribute('aria-label','Système');
+ const treatmentBox=(await treatment.boundingBox())!,alarmBox=(await alarms.boundingBox())!,systemBox=(await system.boundingBox())!;
+ expect(treatmentBox.x).toBeLessThan(alarmBox.x);expect(alarmBox.x).toBeLessThan(systemBox.x);expect(systemBox.height).toBeGreaterThanOrEqual(44);
+ expect(await system.locator('.state').evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+ expect(await page.locator('flowio-pool-card .hero').evaluate(el=>el.scrollWidth>el.clientWidth+1)).toBe(false);
+ await system.locator('button').click();await expect(dialog).toHaveJSProperty('open',true);await dialog.locator('ha-button.close').click();await expect(dialog).toHaveJSProperty('open',false);
+ await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information=['treatment_type','alarm_active','network'];d.apply();});await expect(system).toBeVisible();await system.locator('button').click();await expect(dialog).toHaveJSProperty('open',true);
+ await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information=['system'];d.apply();});await expect(system).toHaveCSS('border-inline-start-width','0px');await expect(system).toHaveCSS('padding-inline-start','0px');
+ await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information=['treatment_type','alarm_active'];d.apply();});await expect(system).toHaveCount(0);await expect(status.locator('.information-trigger')).toHaveCount(0);await expect(status.locator('ha-dialog.information-dialog')).toHaveCount(0);
+});
+
+test('style du badge Système dans la structure native Home Assistant',async({page})=>{
+ await page.goto('/demo/');await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information=['alarm_active','system'];d.apply();const root=d.card.shadowRoot.querySelector('flowio-header-status').shadowRoot.querySelector('hui-heading-card').shadowRoot;const wrapper=document.createElement('hui-heading-badge') as any;wrapper.config={type:'button',tap_action:{flowio_action:'system'}};const badge=document.createElement('hui-button-heading-badge');badge.attachShadow({mode:'open'}).innerHTML='<style>ha-control-button{--control-button-background-opacity:.2;--control-button-icon-color:var(--primary-text-color);--control-button-padding:0 8px}</style><ha-control-button class="with-text"><span class="text">Système</span></ha-control-button>';wrapper.append(badge);root.append(wrapper);});
+ const wrapper=page.locator('flowio-header-status hui-heading-card hui-heading-badge'),button=wrapper.locator('hui-button-heading-badge ha-control-button');
+ await expect(wrapper).toHaveCSS('border-inline-start-width','1px');await expect(wrapper).toHaveCSS('padding-inline-start','8px');await expect(button).toHaveCSS('--control-button-background-opacity','0');await expect(button).toHaveCSS('--control-button-icon-color','#60656d');await expect(button).toHaveCSS('--control-button-padding','0');
+ await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information=['system'];d.apply();});await expect(wrapper).toHaveCSS('border-inline-start-width','0px');
 });
 
 test('les libellés apparaissent au redimensionnement vers un grand écran',async({page})=>{
- await page.setViewportSize({width:390,height:1200});await page.goto('/demo/');const native=page.locator('flowio-header-status hui-heading-card'),treatment=native.locator('ha-heading-badge[data-entity="select.fio_pl_modes_dis"] .state'),alarms=native.locator('ha-heading-badge[data-entity="sensor.fio_alm_active_count"] .state');
- await expect(treatment).toHaveText('Chlore/Brome');await expect(alarms).toHaveText('0');
- await page.setViewportSize({width:1100,height:1200});await expect(treatment).toHaveText('Traitement · Chlore/Brome');await expect(alarms).toHaveText('Alertes · 0');
- await page.setViewportSize({width:390,height:1200});await expect(treatment).toHaveText('Chlore/Brome');await expect(alarms).toHaveText('0');
+ await page.setViewportSize({width:390,height:1200});await page.goto('/demo/');await page.evaluate(()=>{const d=(window as any).demo;d.config.display.information.push('system');d.apply();});const native=page.locator('flowio-header-status hui-heading-card'),treatment=native.locator('ha-heading-badge[data-entity="select.fio_pl_modes_dis"] .state'),alarms=native.locator('ha-heading-badge[data-entity="sensor.fio_alm_active_count"] .state'),system=native.locator('ha-heading-badge[data-action="system"] .state');
+ await expect(treatment).toHaveText('Chlore/Brome');await expect(alarms).toHaveText('0');await expect(system).toHaveText('');
+ await page.setViewportSize({width:1100,height:1200});await expect(treatment).toHaveText('Traitement · Chlore/Brome');await expect(alarms).toHaveText('Alertes · 0');await expect(system).toHaveText('Système');
+ await page.setViewportSize({width:390,height:1200});await expect(treatment).toHaveText('Chlore/Brome');await expect(alarms).toHaveText('0');await expect(system).toHaveText('');
 });

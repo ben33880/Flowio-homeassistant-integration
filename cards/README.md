@@ -6,6 +6,8 @@ Cartes de supervision et de pilotage pour les entités MQTT du firmware Flow.io-
 |---|---|
 | ![Carte Flow.io Piscine en thème clair](docs/flowio-pool-card.png) | ![Carte Flow.io Piscine en thème sombre](docs/flowio-pool-card-dark.png) |
 
+Ces captures utilisent des données et des contrôles simulés, pas une instance Home Assistant réelle.
+
 | Historiques — clair | Historiques — sombre |
 |---|---|
 | ![Carte d’historiques Flow.io en thème clair](docs/flowio-history-card.png) | ![Carte d’historiques Flow.io en thème sombre](docs/flowio-history-card-dark.png) |
@@ -23,7 +25,7 @@ Cartes de supervision et de pilotage pour les entités MQTT du firmware Flow.io-
 - `custom:flowio-status-card` : informations système du contrôleur (IP, mémoire, temps de fonctionnement, tension, courant).
 - `custom:flowio-override-card` : forçage d’un équipement en marche/arrêt pendant une durée choisie.
 - `custom:flowio-graph-card` : un seul graphique ApexCharts (courbe ou barres) pour les entités choisies, avec couleur par entité.
-- `custom:flowio-pool-card` : jauges pH/ORP/pression, températures, équipements, modes, alarmes, cuves et frise de filtration.
+- `custom:flowio-pool-card` : jauges pH/ORP, pression, températures, équipements, modes, alarmes, cuves et frise de filtration.
 - `custom:flowio-history-card` : courbes ApexCharts alimentées par l'historique Home Assistant/Recorder.
 - `custom:flowio-state-history-card` : frise des états booléens (interrupteurs et capteurs binaires) sur les 24 h du jour, avec position de l'heure courante.
 - `custom:flowio-actuator-card` : tableau des actionneurs (nom, durées jour/semaine/mois/total) avec remise à zéro par ligne et globale.
@@ -61,6 +63,8 @@ display:
 Toutes les options disponibles sont cochées par défaut dans les paramètres de la carte Piscine ; retirer celles qui ne sont pas utiles. La mesure dans « Qualité de l’eau » conserve le libellé ORP. Le traitement actif est déduit de l’entité firmware « Type de désinfection » ; le choix « Commande · type de désinfection » permet de le modifier. Le switch « Pompe désinfectant » pilote l’électrolyseur en mode électrolyse, ou la pompe désinfectant pour le chlore/brome et l’oxygène actif. En mode inconnu ou désactivé, les commandes dépendantes du traitement sont indisponibles. Le switch autonome de l’électrolyseur n’est plus affiché. Une liste vide masque le groupe. Les modes sont filtrés selon les équipements cochés et le mode firmware actif, sans effacer la sélection `display.modes`.
 
 Dans une vue Sections, `grid_options: { columns: full }` fait occuper à la carte toute la largeur de sa section par défaut lors de son ajout.
+
+Sur grand écran, la carte répartit la qualité de l'eau, les cuves, les équipements et les modes sur quatre colonnes. La pression et les températures apparaissent sous les cuves, avec les deux températures regroupées dans un encart. La disposition s'adapte aux écrans plus étroits ; les titres des encarts et d'« Horaires & durées » sont intégrés à leur cadre.
 
 Le préfixe, la racine MQTT et les slots proviennent de la configuration de l’intégration Flow.io via `flowio/config`. Les noms métier du firmware sont conservés ; aucun choix automatique d'une entité suffixée `_2`.
 
@@ -284,10 +288,10 @@ Tableau des alarmes : nom, **condition** (`Active` en rouge ; `Inactive` en oran
 ## Commandes et limites
 
 - Consulter une valeur ouvre les informations de l'entité ; changer un contrôle peut commander la piscine.
-- Si `network` ou `system` est sélectionné dans `display.information`, une icône discrète « Système » apparaît juste après le titre « Supervision » ; les badges « Traitement » et « Alertes » sont alignés à droite. Le bouton est utilisable au toucher sur mobile. Le dialogue présente les informations réseau et système ; la ligne « Signal Wi-Fi » apparaît uniquement si sa valeur est disponible. Les icônes proviennent des entités Home Assistant ; tension (V) et courant (A) sont lus depuis `sensor.<préfixe>_io_voltage` et `sensor.<préfixe>_io_current`, indépendamment de `device_slot`.
+- Si `network` ou `system` est sélectionné dans `display.information`, le badge « Système » apparaît avec les badges « Traitement » et « Alertes ». Sur téléphone, seule son icône est affichée. Le dialogue présente les informations réseau et système ; la ligne « Signal Wi-Fi » apparaît uniquement si sa valeur est disponible. Les icônes proviennent des entités Home Assistant ; tension (V) et courant (A) sont lus depuis `sensor.<préfixe>_io_voltage` et `sensor.<préfixe>_io_current`, indépendamment de `device_slot`.
 - Les actions de remplissage sélectionnées apparaissent sous forme d’icônes avec infobulle à côté des jauges des cuves pH et désinfectant. Les remises à zéro sélectionnées pour filtration, pH et désinfection apparaissent sous leur durée correspondante dans « Horaires & durées ». Une durée est affichée automatiquement si son action de remise à zéro est sélectionnée. Les actions gardent leur confirmation et sont omises du panneau général lorsqu’elles sont placées auprès de leur valeur.
 - Les autres boutons s’affichent uniquement lorsqu’ils sont sélectionnés. Le forçage temporaire s’ouvre dans une boîte de dialogue Home Assistant avec le formulaire et les commandes disponibles du firmware ; sa sélection est globale et partagée entre utilisateurs.
-- La pression est affichée et historisée sans conversion, telle que fournie par l’entité firmware. Sa jauge utilise les bornes `min`/`max` de l’entité ; sans bornes, elle reste vide.
+- La pression est affichée et historisée sans conversion, telle que fournie par l’entité firmware. Dans la carte Piscine, elle est affichée comme valeur numérique, sans unité visible ni jauge.
 - La télémétrie d’équipement et les valeurs calculées sont en lecture seule. Les métriques équipement utilisent `device_slot` (0–15) ; vérifier l’affectation dans Flow.io. Les informations réseau et le diagnostic système s’ajoutent via `display.information`.
 - Les démarrages sensibles et certains changements de stratégie demandent confirmation.
 - Un appel de service accepté ne confirme pas physiquement la marche d'un appareil. Les modes affichés suivent le retour d'état Home Assistant.

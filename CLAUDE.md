@@ -54,5 +54,6 @@ Intégration Home Assistant (HACS) pour le contrôleur de piscine Flow.io (firmw
 - `notification_actions.py` : relu le 14/11/2026 sur `config-unifiee`. Ses réponses appellent `rt.async_send(titre, message, clé)`, compatible avec la signature actuelle ; le tag et le groupe sont les mêmes que ceux de l'alerte, donc la réponse remplace bien la notification. Aucune modification de code nécessaire.
 - Dossier `custom_components/flowio/brand/` déposé par le propriétaire : `icon.png`, `icon@2x.png`, `logo.png`, `logo@2x.png`. Les fichiers `dark_icon*.png` ne sont pas déposés : facultatifs.
 - La carte Tableau de bord `custom:flowio-pool-dashboard-card` est supprimée du code en préparation. La carte Piscine `custom:flowio-pool-card` reste disponible.
+- Version 0.6.0 préparée localement : carte Piscine réorganisée sur quatre colonnes à grande largeur, badge Système dans l'en-tête et lien vers l'appareil MQTT. Aucun tag ni release 0.6.0 créé ; aucun test sur un vrai Home Assistant.
 - Les notifications persistantes reprennent aussi lorsqu’un équipement revient de `unavailable` à `on`, en plus de la reprise au rechargement/redémarrage de l’intégration.
-- Le README, le CHANGELOG, `strings.json` et les traductions couvrent la version 0.5.5.
+- Le README et le CHANGELOG décrivent les changements préparés pour la 0.6.0 ; aucun texte de configuration n'a été ajouté aux traductions.

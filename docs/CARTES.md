@@ -38,4 +38,4 @@ Les captures d'écran des cartes sont dans `cards/docs/*.png`.
 ## Échelles des jauges
 
 - Les cartes « sondes » et « sonde » reprennent les bornes `min` et `max` de l'entité, c'est-à-dire la plage d'affichage réglée dans le firmware.
-- La carte piscine n'utilise aucune échelle par défaut : les jauges pH, ORP et pression utilisent les bornes du firmware ; sans bornes, la jauge reste vide.
+- La carte piscine n'utilise aucune échelle par défaut : les jauges pH et ORP utilisent les bornes du firmware ; sans bornes, la jauge reste vide. La pression est affichée comme valeur numérique, sans conversion ni unité visible.

@@ -22,26 +22,20 @@ test('diagnostics système et réseau, avec signal Wi-Fi seulement si disponible
   });
 
   const trigger = header.getByRole('button', { name: 'Système' });
-  const triggerHost = header.locator('button.information-trigger:visible');
+  const triggerHost = header.locator('ha-heading-badge[data-action=system]');
   const dialog = header.locator('ha-dialog.information-dialog');
   await expect(trigger).toBeVisible();
   await expect(trigger).toBeEnabled();
-  await expect(triggerHost).toHaveAttribute('title', 'Système');
-  const icon = triggerHost.locator('ha-icon');
-  await expect(icon).toHaveAttribute('icon', 'mdi:information-outline');
-  await expect(triggerHost).toHaveCSS('width', '44px');
-  await expect(triggerHost).toHaveCSS('height', '44px');
-  await expect(icon).toHaveCSS('--mdc-icon-size', '18px');
-  await expect(triggerHost).toHaveCSS('animation-name', 'none');
-  await expect(triggerHost).toHaveCSS('transition-property', 'background-color, color');
-  const lightColor = await triggerHost.evaluate(element => getComputedStyle(element).color);
+  const icon = triggerHost.locator('.icon');
+  await expect(trigger).toHaveAttribute('aria-label', 'Système');
+  await expect(icon).toBeVisible();
+  const lightColor = await icon.evaluate(element => getComputedStyle(element).color);
   await page.locator('#theme').click();
-  await expect.poll(() => triggerHost.evaluate(element => getComputedStyle(element).color)).not.toBe(lightColor);
+  await expect.poll(() => icon.evaluate(element => getComputedStyle(element).color)).not.toBe(lightColor);
   await page.locator('#theme').click();
-  await expect(trigger).toHaveText('');
+  await expect(triggerHost.locator('.state')).toHaveText('');
   const heading = header.locator('hui-heading-card');
-  await expect(heading.locator('button.information-trigger')).toHaveCount(0);
-  expect(await triggerHost.evaluate(element => (element.getRootNode() as ShadowRoot).host.localName)).toBe('flowio-header-status');
+  await expect(heading.locator('ha-heading-badge[data-action=system]')).toBeVisible();
   const triggerBox = (await triggerHost.boundingBox())!;
   const headerBox = (await header.boundingBox())!;
   expect(triggerBox.x).toBeGreaterThanOrEqual(headerBox.x);
@@ -114,19 +108,13 @@ test.describe('bouton système tactile', () => {
 
     const header = page.locator('flowio-header-status');
     const heading = header.locator('hui-heading-card');
-    const trigger = header.locator('button.information-trigger:visible');
+    const trigger = heading.locator('ha-heading-badge[data-action=system] button');
     const dialog = header.locator('ha-dialog.information-dialog');
     for (const width of [390, 1000, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(trigger).toHaveCount(1);
       await expect(trigger).toBeEnabled();
-      if (width < 700) {
-        await expect(heading.locator('button.information-trigger')).toHaveCount(0);
-        expect(await trigger.evaluate(element => (element.getRootNode() as ShadowRoot).host.localName)).toBe('flowio-header-status');
-      } else {
-        await expect(heading.locator('button.information-trigger')).toBeVisible();
-        expect(await trigger.evaluate(element => element.previousElementSibling instanceof HTMLHeadingElement)).toBe(true);
-      }
+      await expect(heading.locator('ha-heading-badge[data-action=system] .state')).toHaveText(width < 700 ? '' : 'Système');
       await trigger.tap();
       await expect(dialog).toHaveJSProperty('open', true);
       await dialog.locator('ha-button.close').tap();
@@ -134,7 +122,7 @@ test.describe('bouton système tactile', () => {
     }
   });
 
-  test('conserve le bouton de secours si le titre natif est introuvable sur desktop', async ({ page }) => {
+  test('conserve le badge si le titre natif est retiré sur desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 900 });
     await page.goto('/demo/');
     await page.evaluate(() => {
@@ -144,12 +132,10 @@ test.describe('bouton système tactile', () => {
     });
     const header = page.locator('flowio-header-status');
     const heading = header.locator('hui-heading-card');
-    await expect(heading.locator('button.information-trigger')).toBeVisible();
+    const trigger = heading.locator('ha-heading-badge[data-action=system] button');
+    await expect(trigger).toBeVisible();
     await heading.locator('h2').evaluate(element => element.remove());
-    await expect(heading.locator('button.information-trigger')).toHaveCount(0);
-    const trigger = header.locator('button.information-trigger:visible');
     await expect(trigger).toHaveCount(1);
-    expect(await trigger.evaluate(element => (element.getRootNode() as ShadowRoot).host.localName)).toBe('flowio-header-status');
     await trigger.tap();
     await expect(header.locator('ha-dialog.information-dialog')).toHaveJSProperty('open', true);
   });
