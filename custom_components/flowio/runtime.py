@@ -91,6 +91,13 @@ class MobileTarget:
     name: str  # nom de l'appareil, pour les journaux
     service: str  # service notify (sans le « notify. »)
     android: bool  # sinon iPhone ou autre : texte natif
+    tv: bool = False  # application TV : texte simple, ni HTML ni suivi en direct
+    app_id: str | None = None
+    manufacturer: str | None = None
+    model: str | None = None
+    os_name: str | None = None
+    os_version: str | None = None
+    app_version: str | None = None
 
 
 class FlowioRuntime:
@@ -164,7 +171,21 @@ class FlowioRuntime:
             if not raw_name or not self.hass.services.has_service("notify", service):
                 missing.append(raw_name or device_id)
                 continue
-            found.append(MobileTarget(raw_name, service, entry.data.get("os_name") == "Android"))
+            data = entry.data
+            found.append(
+                MobileTarget(
+                    raw_name,
+                    service,
+                    data.get("os_name") == "Android",
+                    "androidtv" in str(data.get("app_id") or "").lower(),
+                    data.get("app_id"),
+                    data.get("manufacturer"),
+                    data.get("model"),
+                    data.get("os_name"),
+                    data.get("os_version"),
+                    data.get("app_version"),
+                )
+            )
         return found, missing
 
     def unreachable_targets(self) -> list[str]:
@@ -382,7 +403,11 @@ class FlowioRuntime:
                 data["color"] = color
             if icon or color:
                 data["notification_icon"] = icon or DEFAULT_ICON
-            if target.android:
+            if target.tv:
+                # La TV n'affiche ni HTML ni couleurs : titre et texte simples seulement.
+                body, extra, sep = message, plain, "\n\n"
+                data = {"tag": data["tag"]}
+            elif target.android:
                 body, extra, sep = escape(message), rich, "<br><br>"
                 if body and color:
                     body = f'<b><span style="color: {color}">{body}</span></b>'
@@ -400,7 +425,7 @@ class FlowioRuntime:
                     data["url"] = url
                 if level:
                     data["push"] = {"interruption-level": level}
-            if actions:
+            if actions and not target.tv:
                 data["actions"] = actions
             text = sep.join(part for part in (body, extra) if part) or "Flow.io"
             await self._deliver(target, title, text, data)
@@ -430,6 +455,7 @@ class FlowioRuntime:
         Un téléphone qui ne gère pas la fonction affiche une notification normale.
         """
         targets, _missing = self.resolve_targets()
+        targets = [t for t in targets if not t.tv]  # une TV n'a pas de carte persistante
         if not targets:
             return
         recap = self.context_line(html=False, compact=True) if self.conf.get(CONF_NOTIFY_RECAP, True) else ""

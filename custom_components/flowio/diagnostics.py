@@ -22,6 +22,18 @@ async def async_get_config_entry_diagnostics(hass, entry):
             "selected": len(rt.conf.get(CONF_MOBILE_DEVICES) or []),
             "reachable": len(reachable),
             "unreachable": len(unreachable),
+            "reachable_details": [
+                {
+                    "tv": t.tv,
+                    "app_id": t.app_id,
+                    "manufacturer": t.manufacturer,
+                    "model": t.model,
+                    "os_name": t.os_name,
+                    "os_version": t.os_version,
+                    "app_version": t.app_version,
+                }
+                for t in reachable
+            ],
         },
         "thresholds": dict(rt.values),
         "pumps": {
