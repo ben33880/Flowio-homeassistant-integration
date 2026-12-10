@@ -4,12 +4,16 @@ Les versions antérieures sont dans l'historique Git. Dates au format JJ/MM/AAAA
 
 Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les tags `v0.3.7` et `v0.3.8` ont eux aussi produit un `flowio.zip` depuis le workflow de release intégré.
 
+## 0.6.2 — 10/12/2026
+
+- Application « HA TV Dashboard » (Android TV, `app_id` contenant `androidtv`) : notifications en texte simple, sans HTML, sans boutons et sans carte de suivi en direct. Détection fondée sur l'identifiant d'application, non vérifiée sur un vrai appareil.
+- Diagnostics : fabricant, modèle, système, versions et type TV de chaque téléphone joignable.
+
 ## 0.6.1
 
 - Suivi en direct : récapitulatif organisé par catégorie, avec une ligne distincte pour chaque cuve.
 - Carte Piscine : correction de l'espace excessif entre la qualité de l'eau et les cuves sur grand écran ; les quatre encarts sont régulièrement espacés.
-- Application « HA TV Dashboard » (Android TV, `app_id` contenant `androidtv`) : notifications en texte simple, sans HTML, sans boutons et sans carte de suivi en direct. Détection fondée sur l'identifiant d'application, non vérifiée sur un vrai appareil.
-- Diagnostics : fabricant, modèle, système, versions et type TV de chaque téléphone joignable.
+
 ## 0.6.0 — 05/12/2026
 
 - Suppression de la carte inachevée `custom:flowio-pool-dashboard-card`. Remplacer son type par `custom:flowio-pool-card` dans les tableaux de bord concernés.

@@ -142,6 +142,8 @@ Les notifications partent vers les téléphones choisis dans la configuration (a
 
 Le titre reste sans emoji. L'icône est celle de l'entité (publiée par le firmware, ou choisie dans Home Assistant) ; sans icône, `mdi:pool` est utilisé pour que la couleur reste visible sur iPhone. Une notification remplace la précédente du même équipement ou de la même alerte, et toutes sont regroupées sous Flow.io.
 
+L'application « HA TV Dashboard » (Android TV, identifiant d'application contenant `androidtv`) reçoit du texte simple : pas de HTML, de couleur, de bouton ni de suivi en direct. Les téléphones joignables, avec leur fabricant, modèle et système, figurent dans les diagnostics.
+
 ### Alertes
 
 - Au déclenchement : message précédé de 🚨, couleur rouge, boutons d'action. Sur Android, priorité haute et message en gras rouge ; sur iPhone, niveau d'interruption réglable.
