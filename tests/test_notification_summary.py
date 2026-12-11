@@ -2,8 +2,9 @@ import importlib.util
 import sys
 import types
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 
 def load_runtime():
@@ -98,6 +99,42 @@ class NotificationSummaryTests(unittest.TestCase):
                 ]
             ),
         )
+
+
+class LiveNotificationTests(unittest.IsolatedAsyncioTestCase):
+    async def test_android_live_messages_expire_without_affecting_ios_or_clear(self):
+        module = load_runtime()
+        runtime = module.FlowioRuntime.__new__(module.FlowioRuntime)
+        android = types.SimpleNamespace(android=True, tv=False)
+        ios = types.SimpleNamespace(android=False, tv=False)
+        runtime.hass = None
+        runtime.conf = {module.CONF_NOTIFY_RECAP: False}
+        runtime.prefix = "fio"
+        runtime.resolve_targets = lambda: ([android, ios], [])
+        runtime._deliver = AsyncMock()
+
+        for update in (False, True):
+            with self.subTest(update=update):
+                runtime._deliver.reset_mock()
+                await runtime.async_send_live(
+                    "Filtration",
+                    "pump",
+                    started=datetime.now(timezone.utc),
+                    progress=(50, "En cours"),
+                    update=update,
+                )
+                android_data = runtime._deliver.await_args_list[0].args[3]
+                ios_data = runtime._deliver.await_args_list[1].args[3]
+                self.assertEqual(android_data["ttl"], 0)
+                self.assertEqual(android_data["priority"], "high")
+                self.assertNotIn("ttl", ios_data)
+                self.assertNotIn("priority", ios_data)
+
+        runtime._deliver.reset_mock()
+        await runtime.async_clear_live("pump")
+        for call in runtime._deliver.await_args_list:
+            self.assertEqual(call.args[2], "clear_notification")
+            self.assertEqual(call.args[3], {"tag": "flowio_fio_live_pump"})
 
 
 if __name__ == "__main__":

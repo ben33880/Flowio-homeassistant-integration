@@ -99,6 +99,19 @@ export const poolStyles=css`
 @container(min-width:1200px){
 .fio-card .dashboard-top:not(:has(.dashboard-side>flowio-firmware-panel:not([data-dialog-only]))){grid-template-rows:max-content minmax(0,1fr);grid-template-areas:"quality tanks equipment modes" "quality measures equipment modes"}
 }
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)){display:grid;width:100%;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-primary .measure{width:100%;height:100%;min-height:0;padding:6px 10px;gap:0}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps{width:100%;grid-column:span 2}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;min-height:0}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps-tiles>.section-heading{grid-column:span 2}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps-tiles .measure{min-height:44px;padding:0 6px 4px}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps-tiles .measure+.measure{border-inline-start:1px solid var(--fio-trim)}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-primary .metric-label{font-size:calc(.62rem * var(--fio-font-scale, 1.32));white-space:nowrap}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps-tiles .measure>strong{font-size:calc(1.05rem * var(--fio-font-scale, 1.32));white-space:nowrap}
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps-tiles .measure[data-available=false]>strong{font-size:calc(.65rem * var(--fio-font-scale, 1.32));white-space:normal}
+@container(min-width:1200px){
+.fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)){width:0;min-width:100%}
+}
 `;
 export const historyStyles=css`
 .fio-card{--fio-trim:color-mix(in srgb,var(--divider-color) 65%,var(--fio-water));box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none}
