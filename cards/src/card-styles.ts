@@ -99,6 +99,7 @@ export const poolStyles=css`
 @container(min-width:1200px){
 .fio-card .dashboard-top:not(:has(.dashboard-side>flowio-firmware-panel:not([data-dialog-only]))){grid-template-rows:max-content minmax(0,1fr);grid-template-areas:"quality tanks equipment modes" "quality measures equipment modes"}
 }
+.fio-card .measures-grid:has([data-role=pressure]):not(:has([data-role=water_temperature]):has([data-role=air_temperature])):not(:has(.gauge-tile)) .measures-temps-tiles{min-height:88px}
 .fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)){display:grid;width:100%;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-primary .measure{width:100%;height:100%;min-height:0;padding:6px 10px;gap:0}
 .fio-card .measures-grid:has([data-role=pressure]):has([data-role=water_temperature]):has([data-role=air_temperature]):not(:has(.gauge-tile)) .measures-temps{width:100%;grid-column:span 2}

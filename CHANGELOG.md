@@ -4,8 +4,9 @@ Les versions antérieures sont dans l'historique Git. Dates au format JJ/MM/AAAA
 
 Les versions publiées depuis 0.3.0 comportent un tag et une release GitHub. Les tags `v0.3.7` et `v0.3.8` ont eux aussi produit un `flowio.zip` depuis le workflow de release intégré.
 
-## 0.6.3 — 11/12/2026
+## 0.6.3 — 11/12/2026 (non publiée)
 
+- Carte Piscine : encarts de pression et de températures plus compacts et de même hauteur ; les températures eau et air sont côte à côte lorsqu'elles sont affichées en tuiles avec la pression.
 - Suivi en direct sur Android : les cartes FCM impossibles à livrer immédiatement ne sont plus conservées en attente, pour limiter le réaffichage d'une ancienne carte après l'arrêt de la filtration.
 
 ## 0.6.2 — 10/12/2026
